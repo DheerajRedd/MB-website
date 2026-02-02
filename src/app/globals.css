@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --brand-red: #c41e3a;
-  --brand-red-dark: #9e1830;
+  --brand-red: #6bb5e5;
+  --brand-red-dark: #4a8fc4;
   --brand-black: #0a0a0a;
 }
 
@@ -14,6 +14,25 @@ html {
 }
 body {
   @apply antialiased text-gray-900 bg-white text-base overflow-x-hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: rgba(107, 181, 229, 0.25);
+}
+
+/* Mobile: inputs 16px on small screens to prevent iOS zoom */
+
+/* Prevent iOS zoom on focus — inputs/textarea min 16px */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+@media (min-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: inherit;
+  }
 }
 
 /* Modern prose – readable paragraphs site-wide */
@@ -62,7 +81,7 @@ body {
   inset: 0;
   background-image: radial-gradient(
       ellipse 120% 80% at 10% 0%,
-      rgba(196, 30, 58, 0.035) 0%,
+      rgba(107, 181, 229, 0.08) 0%,
       transparent 55%
     ),
     radial-gradient(

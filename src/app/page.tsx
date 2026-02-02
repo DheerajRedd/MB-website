@@ -68,10 +68,10 @@ export default function HomePage() {
   return (
     <>
       <section
-        className="relative text-white min-h-[70vh] sm:min-h-[80vh] lg:min-h-[85vh] flex flex-col items-center justify-center px-4 py-16 sm:py-24 lg:py-28 overflow-hidden"
+        className="relative text-white min-h-[70vh] sm:min-h-[75vh] lg:min-h-[80vh] flex flex-col items-center justify-center px-4 py-12 sm:py-16 lg:py-20 overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 85% 55% at 50% 35%, rgba(196, 30, 58, 0.14) 0%, transparent 55%), linear-gradient(180deg, #050505 0%, #0f0f0f 35%, #0a0a0a 100%)",
+            "radial-gradient(ellipse 85% 55% at 50% 35%, rgba(107, 181, 229, 0.14) 0%, transparent 55%), linear-gradient(180deg, #050505 0%, #0f0f0f 35%, #0a0a0a 100%)",
         }}
       >
         <div
@@ -88,7 +88,7 @@ export default function HomePage() {
           className="relative z-10 text-center max-w-4xl w-full"
         >
           <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl text-white font-bold tracking-tight leading-[1.15] mb-4 px-1">
-            Think Technology.
+            Think Trust.
             <br />
             <span className="text-brand-red">Think Microbase.</span>
           </h1>
@@ -110,19 +110,19 @@ export default function HomePage() {
             </p>
           </motion.div>
           <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
-            Built on 25+ years of trust. Enterprise to SOHO — innovative,
+            Built on 30+ years of trust. Enterprise to SOHO — innovative,
             cost-effective IT solutions and committed service.
           </p>
           <div className="flex flex-wrap gap-3 sm:gap-4 justify-center">
             <Link
               href="/solutions"
-              className="rounded-xl bg-brand-red px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-brand-red-dark shadow-xl shadow-brand-red/25 transition-all hover:shadow-brand-red/30 active:scale-[0.98] min-h-[48px] inline-flex items-center justify-center"
+              className="rounded-xl bg-brand-red px-5 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-brand-red-dark shadow-xl shadow-brand-red/25 transition-all hover:shadow-brand-red/30 active:scale-[0.98] min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center touch-manipulation"
             >
               Our Solutions
             </Link>
             <Link
               href="/contact"
-              className="rounded-xl border-2 border-white/50 px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/10 hover:border-white/70 transition-all backdrop-blur-sm active:scale-[0.98] min-h-[48px] inline-flex items-center justify-center"
+              className="rounded-xl border-2 border-white/50 px-5 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/10 hover:border-white/70 transition-all backdrop-blur-sm active:scale-[0.98] min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center touch-manipulation"
             >
               Contact Us
             </Link>
@@ -130,62 +130,73 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      <section className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 bg-[#f8f9fb]">
+      <section className="py-8 sm:py-10 lg:py-12 px-4 sm:px-6 bg-[#111] border-t border-white/10">
         <div className="mx-auto max-w-6xl w-full min-w-0">
           <motion.header
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-14"
+            className="text-center mb-8"
           >
-            <span className="section-eyebrow">Who we are</span>
-            <h2 className="section-title mt-2">About Us</h2>
-            <p className="section-subtitle mt-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
+              Who we are
+            </span>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              About Us
+            </h2>
+            <p className="mt-4 text-base text-gray-400 sm:text-lg max-w-xl mx-auto">
               Trusted IT partner for institutions, industries, and corporate
               offices since 1996.
             </p>
           </motion.header>
+          {/* Stats – minimal big-type */}
           <motion.div
             ref={statsRef}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 mb-14"
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-14"
           >
-            {aboutStats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 + i * 0.05 }}
-                className="rounded-xl sm:rounded-2xl bg-white border border-gray-200/80 p-4 sm:p-6 text-center shadow-sm hover:shadow-md hover:border-brand-red/20 transition-all min-w-0"
-              >
-                <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-brand-red tracking-tight tabular-nums">
-                  {displayValues[i]}
-                  {stat.suffix}
-                </span>
-                <p className="text-gray-600 text-xs sm:text-sm font-medium mt-1">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
+            <div
+              className="h-px w-20 sm:w-28 mx-auto mb-6 sm:mb-8 bg-gradient-to-r from-transparent via-brand-red/50 to-transparent"
+              aria-hidden
+            />
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-8 md:gap-x-8 lg:gap-x-10">
+              {aboutStats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + i * 0.07, duration: 0.45 }}
+                  className="text-center"
+                >
+                  <p className="text-3xl xs:text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold text-brand-red tracking-tight tabular-nums leading-none break-words">
+                    {displayValues[i]}
+                    {stat.suffix}
+                  </p>
+                  <p className="text-gray-400 text-sm font-medium mt-2 tracking-wide">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="prose-modern max-w-3xl mx-auto text-center"
+            className="max-w-3xl mx-auto text-center space-y-5"
           >
-            <p>
+            <p className="text-base text-gray-400 leading-relaxed">
               Microbase Computers was established in 1996 by Mr. Janardhan
               Bommareddy with a vision to deliver comprehensive Hardware,
               Software, and Networking solutions. We offer a full range of
               innovative, cost-effective IT solutions tailored for businesses of
               all sizes.
             </p>
-            <p>
+            <p className="text-base text-gray-400 leading-relaxed">
               As an authorized partner for leading enterprise accounts including
               Dr. Reddy&apos;s Laboratories Ltd, we serve institutions, defense
               organizations, and corporate clients with high-quality solutions,
@@ -193,7 +204,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 mt-8 text-brand-red font-semibold hover:underline"
+              className="inline-flex items-center gap-2 mt-6 text-brand-red font-semibold hover:text-white transition-colors"
             >
               Read our story
               <svg
@@ -214,45 +225,81 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl w-full min-w-0">
-          <motion.h2
+      <section className="py-8 sm:py-10 lg:py-12 px-4 sm:px-6 bg-[#0a0a0a] border-t border-white/10">
+        <div className="mx-auto max-w-5xl w-full min-w-0">
+          <motion.header
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-2xl font-bold text-brand-black mb-10 text-center"
+            className="text-center mb-10"
           >
-            Solutions we offer
-          </motion.h2>
-          <div className="grid gap-6 sm:grid-cols-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
+              What we do
+            </span>
+            <h2 className="text-3xl font-bold tracking-tight text-white mt-2 sm:text-4xl lg:text-[2.25rem]">
+              Solutions for every scale
+            </h2>
+            <p className="text-gray-400 mt-2 text-base sm:text-lg max-w-xl mx-auto">
+              From enterprise infrastructure to SOHO — tailored IT that grows
+              with you.
+            </p>
+          </motion.header>
+          <div className="grid gap-4 sm:grid-cols-3">
             {solutions.map((item, i) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md hover:border-brand-red/30 transition-all"
+                transition={{ delay: i * 0.08, duration: 0.4 }}
               >
-                <h3 className="font-semibold text-brand-black mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-600">{item.desc}</p>
+                <Link
+                  href="/solutions"
+                  className="group block h-full rounded-xl border border-white/10 bg-white/5 p-5 sm:p-6 text-left transition-all duration-300 hover:border-brand-red/30 hover:bg-white/[0.08]"
+                >
+                  <h3 className="font-semibold text-white text-base sm:text-lg group-hover:text-brand-red transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-400 text-sm mt-1.5 leading-relaxed">
+                    {item.desc}
+                  </p>
+                  <span className="inline-flex mt-3 text-brand-red text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                    Learn more →
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="mt-8 text-center"
+          >
             <Link
               href="/solutions"
-              className="text-brand-red font-medium hover:underline"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-red/25 hover:bg-brand-red-dark hover:shadow-xl hover:shadow-brand-red/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-white/10"
             >
-              View all solutions →
+              Explore all solutions
+              <svg
+                className="w-4 h-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 bg-brand-black text-white">
+      <section className="py-8 sm:py-10 lg:py-12 px-4 sm:px-6 bg-brand-black text-white border-t border-white/10">
         <div className="mx-auto max-w-6xl w-full min-w-0">
           <motion.header
             initial={{ opacity: 0, y: 12 }}
@@ -272,7 +319,7 @@ export default function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-8 sm:gap-10 md:gap-12 items-center justify-items-center"
+            className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 sm:gap-8 md:gap-10 lg:gap-12 items-center justify-items-center"
           >
             {partnerLogos.map((partner, i) => (
               <motion.div
@@ -281,7 +328,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.04 }}
-                className="flex items-center justify-center w-full h-14 sm:h-20 md:h-24 lg:h-28 min-w-0"
+                className="flex items-center justify-center w-full h-12 xs:h-14 sm:h-20 md:h-24 lg:h-28 min-w-0"
               >
                 <Image
                   src={partner.src}

@@ -61,44 +61,60 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="page-corporate min-h-screen">
-      {/* Top accent */}
-      <div className="page-corporate-accent" />
-      <div className="relative z-10 mx-auto max-w-5xl w-full min-w-0 px-4 py-12 sm:py-16 lg:py-20 sm:px-6 lg:px-8">
-        <motion.header
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12 sm:mb-16 text-center"
-        >
-          <span className="section-eyebrow">Get in touch</span>
-          <h1 className="section-title mt-2">Contact Us</h1>
-          <p className="section-subtitle mt-4 max-w-xl mx-auto">
-            Have a question or want to discuss your requirements? We’re here to
-            help.
-          </p>
-        </motion.header>
+    <div className="min-h-screen bg-[#0a0a0a]">
+      {/* Hero — same gradient & grid as About Us */}
+      <section className="relative overflow-hidden bg-[#0a0a0a] px-4 py-14 sm:py-16 lg:py-20">
+        <div
+          className="absolute inset-0 opacity-50"
+          style={{
+            backgroundImage: `radial-gradient(ellipse 80% 50% at 50% 0%, rgba(107, 181, 229, 0.12) 0%, transparent 55%)`,
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)`,
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <motion.header
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-red">
+              Get in touch
+            </span>
+            <h1 className="mt-4 text-3xl font-light tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+              Contact Us
+            </h1>
+            <p className="mt-4 max-w-xl mx-auto text-base text-gray-400 sm:text-lg leading-relaxed">
+              Have a question or want to discuss your requirements? We&apos;re
+              here to help.
+            </p>
+          </motion.header>
+        </div>
+      </section>
 
-        {/* Get in touch – editorial layout: single rail + floating form (no cards) */}
-        <div className="relative">
-          {/* Subtle ambient shape (trendy editorial accent) */}
-          <div
-            className="absolute top-1/2 left-0 -translate-y-1/2 w-[480px] h-[320px] rounded-full opacity-[0.04] pointer-events-none hidden lg:block"
-            style={{
-              background:
-                "radial-gradient(circle, var(--brand-red) 0%, transparent 70%)",
-            }}
-            aria-hidden
-          />
-
-          <div className="grid gap-14 lg:gap-20 lg:grid-cols-2 lg:items-start relative">
-            {/* Left: Single vertical rail + contact blocks */}
+      {/* Content — same dark section as About */}
+      <section className="relative bg-[#111] px-4 py-12 sm:py-16 lg:py-20 sm:px-6 lg:px-8 border-t border-white/10">
+        <div
+          className="absolute inset-0 opacity-[0.02] pointer-events-none"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-5xl">
+          <div className="grid gap-14 lg:gap-20 lg:grid-cols-2 lg:items-start">
+            {/* Left: vertical rail + contact blocks */}
             <motion.section
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.05, duration: 0.4 }}
               className="relative pl-8 sm:pl-10"
             >
-              {/* One continuous vertical accent rail */}
               <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-brand-red via-brand-red/70 to-transparent" />
               <div className="space-y-12">
                 <div>
@@ -108,7 +124,7 @@ export default function ContactPage() {
                       Registered Office
                     </span>
                   </div>
-                  <address className="text-gray-700 text-base sm:text-lg not-italic leading-relaxed tracking-tight">
+                  <address className="text-gray-400 text-base sm:text-lg not-italic leading-relaxed tracking-tight">
                     Microbase Computers
                     <br />
                     F-101, C-49 & 50, Classic Homes Apartment
@@ -126,7 +142,7 @@ export default function ContactPage() {
                       Sales & Services
                     </span>
                   </div>
-                  <address className="text-gray-700 text-base sm:text-lg not-italic leading-relaxed tracking-tight mb-6">
+                  <address className="text-gray-400 text-base sm:text-lg not-italic leading-relaxed tracking-tight mb-6">
                     8-3-222/1/6, Plot No. 126
                     <br />
                     1st Floor, Beside Allahabad Bank Lane
@@ -135,7 +151,7 @@ export default function ContactPage() {
                     <br />
                     Hyderabad 500 038, Andhra Pradesh, India
                   </address>
-                  <ul className="space-y-4 text-sm sm:text-base text-gray-700">
+                  <ul className="space-y-4 text-sm sm:text-base text-gray-400">
                     <li className="flex items-center gap-3">
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-red/80 shrink-0" />
                       <span>Phone: +91 40 2375 0229, 2374 4316, 2374 5934</span>
@@ -152,7 +168,7 @@ export default function ContactPage() {
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-red/80 shrink-0" />
                       <a
                         href="mailto:sales@microbasehyd.com"
-                        className="text-brand-red hover:underline font-medium"
+                        className="text-brand-red hover:text-white transition-colors font-medium"
                       >
                         sales@microbasehyd.com
                       </a>
@@ -162,28 +178,28 @@ export default function ContactPage() {
               </div>
             </motion.section>
 
-            {/* Right: Minimal “floating” form – accent line only, no card */}
+            {/* Right: form — dark inputs, same accent as About */}
             <motion.section
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1, duration: 0.4 }}
               className="lg:sticky lg:top-24"
             >
-              <div className="pt-8 lg:pt-0 lg:pl-12 lg:border-l lg:border-gray-200/80">
+              <div className="pt-8 lg:pt-0 lg:pl-12 lg:border-l lg:border-white/10">
                 <div className="flex items-baseline gap-3 mb-2">
                   <span className="h-px flex-1 max-w-12 bg-brand-red rounded-full" />
-                  <h2 className="text-xl font-bold text-brand-black tracking-tight">
+                  <h2 className="text-xl font-bold text-white tracking-tight">
                     Send a message
                   </h2>
                 </div>
-                <p className="text-sm text-gray-500 mb-7">
+                <p className="text-sm text-gray-400 mb-7">
                   We usually respond within 24 hours.
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2"
+                      className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2"
                     >
                       Full name <span className="text-brand-red">*</span>
                     </label>
@@ -193,7 +209,7 @@ export default function ContactPage() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 bg-white/90 px-4 py-3.5 text-gray-900 placeholder-gray-400 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all"
+                      className="w-full min-h-[44px] rounded-xl border border-white/20 bg-white/5 px-4 py-3.5 text-white placeholder-gray-500 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all touch-manipulation"
                       placeholder="Your full name"
                     />
                   </div>
@@ -201,7 +217,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2"
                       >
                         Phone <span className="text-brand-red">*</span>
                       </label>
@@ -211,14 +227,14 @@ export default function ContactPage() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-white/90 px-4 py-3.5 text-gray-900 placeholder-gray-400 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all"
+                        className="w-full min-h-[44px] rounded-xl border border-white/20 bg-white/5 px-4 py-3.5 text-white placeholder-gray-500 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all touch-manipulation"
                         placeholder="+91 ..."
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2"
+                        className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2"
                       >
                         Email <span className="text-brand-red">*</span>
                       </label>
@@ -228,7 +244,7 @@ export default function ContactPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-white/90 px-4 py-3.5 text-gray-900 placeholder-gray-400 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all"
+                        className="w-full min-h-[44px] rounded-xl border border-white/20 bg-white/5 px-4 py-3.5 text-white placeholder-gray-500 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none transition-all touch-manipulation"
                         placeholder="you@example.com"
                       />
                     </div>
@@ -236,7 +252,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="reason"
-                      className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2"
+                      className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2"
                     >
                       Message <span className="text-brand-red">*</span>
                     </label>
@@ -246,13 +262,13 @@ export default function ContactPage() {
                       rows={4}
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 bg-white/90 px-4 py-3.5 text-gray-900 placeholder-gray-400 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none resize-y transition-all"
+                      className="w-full min-h-[120px] rounded-xl border border-white/20 bg-white/5 px-4 py-3.5 text-white placeholder-gray-500 focus:border-brand-red focus:ring-1 focus:ring-brand-red focus:outline-none resize-y transition-all touch-manipulation"
                       placeholder="How can we help?"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full sm:w-auto min-w-[160px] rounded-lg bg-brand-red px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-red-dark focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 transition-all"
+                    className="w-full sm:w-auto min-w-[160px] min-h-[44px] rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-red-dark shadow-lg shadow-brand-red/20 focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 focus:ring-offset-[#111] transition-all touch-manipulation"
                   >
                     Send message
                   </button>
@@ -264,31 +280,33 @@ export default function ContactPage() {
             </motion.section>
           </div>
         </div>
+      </section>
 
-        {/* Map section – toggle by branch */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          className="mt-20 sm:mt-24"
-        >
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-2 text-center">
+      {/* Map section — same dark styling */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        className="relative bg-[#0a0a0a] px-4 py-16 sm:py-20 lg:py-24 sm:px-6 lg:px-8 border-t border-white/10"
+      >
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2 text-center">
             Find our offices
           </h2>
-          <p className="text-gray-600 text-center text-sm sm:text-base mb-8 max-w-xl mx-auto">
+          <p className="text-gray-400 text-center text-sm sm:text-base mb-8 max-w-xl mx-auto">
             Select a branch to view the location on the map.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-1 mb-6">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {branches.map((branch) => (
               <button
                 key={branch.id}
                 type="button"
                 onClick={() => setSelectedBranch(branch)}
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
+                className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 touch-manipulation ${
                   selectedBranch.id === branch.id
                     ? "bg-brand-red text-white shadow-lg shadow-brand-red/25"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-brand-black"
+                    : "bg-white/10 text-gray-300 hover:bg-white/20 hover:text-white border border-white/10"
                 }`}
               >
                 {branch.label}
@@ -296,8 +314,8 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-gray-200/80 bg-white shadow-lg shadow-gray-200/50">
-            <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1] min-h-[220px] sm:min-h-[280px] bg-gray-100">
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.04]">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1] min-h-[220px] sm:min-h-[280px] bg-white/5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedBranch.id}
@@ -318,11 +336,11 @@ export default function ContactPage() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50/80">
-              <p className="text-sm font-semibold text-brand-black mb-1">
+            <div className="p-4 sm:p-5 border-t border-white/10 bg-white/[0.04]">
+              <p className="text-sm font-semibold text-white mb-1">
                 {selectedBranch.label} office
               </p>
-              <address className="text-gray-600 text-sm not-italic leading-relaxed">
+              <address className="text-gray-400 text-sm not-italic leading-relaxed">
                 {selectedBranch.addressLines.map((line, i) => (
                   <span key={i}>
                     {line}
@@ -336,7 +354,7 @@ export default function ContactPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-3 text-brand-red text-sm font-semibold hover:underline"
+                className="inline-flex items-center gap-1.5 mt-3 text-brand-red text-sm font-semibold hover:text-white transition-colors"
               >
                 Open in Google Maps
                 <svg
@@ -355,8 +373,8 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
-        </motion.section>
-      </div>
+        </div>
+      </motion.section>
     </div>
   );
 }

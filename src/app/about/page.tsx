@@ -1,117 +1,326 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
-const bullets = [
-  "Established in 1996 — dedicated and experienced Computer Engineers with a vision of providing Hardware, Software and Networking Solutions for Institutions, Industries and offices.",
-  "Initiating to provide a complete range of Information Technology solutions which are innovative and cost effective.",
-  "Committed to customers from Enterprise to SOHO segment — products, solutions and services.",
-  "Exclusive authorized partner for enterprise accounts such as Dr Reddy's Laboratories Ltd, and preferred partner for Various Institutions, Defense, Private and corporate accounts.",
-  "Our team comprises excellent Hardware, Software and Network Engineers — about 20 dedicated personnel.",
-  "Believing that to be a Winner: if you give opportunity we show EVERYTHING successful; while some people only dream of success we wake up and work hard.",
-  "As the new millennium unfolds, Microbase Computers renew our commitments to provide customers total solutions — not just products — and open new vistas in Information Technology.",
-  "Support and Sales are nourished, enriching and ensuring 200% growth every year in all Rupee/Dollar Deals.",
-  "Endeavor to provide Comprehensive Annual Maintenance for all types of Computers and peripherals.",
-  "We deal in: Servers, Workstations, Desktop systems, Notebooks, Routers, LCD Monitors, Colour/Mono LaserJet Printers, Scanjets, Digital Sender, Backup solutions, Modems, Jet direct cards, etc.",
+const storySteps = [
+  {
+    title: "The problem we saw",
+    body: "Institutions and businesses were tired of faceless vendors and broken promises. They needed a partner who would show up, listen, and deliver — not just sell and disappear.",
+  },
+  {
+    title: "What we set out to do",
+    body: "We started Microbase in 1996 with one goal: to be the IT partner you could trust. Hardware, software, networking — end-to-end solutions with a human face.",
+  },
+  {
+    title: "The journey",
+    body: "We grew through recessions, tech shifts, and changing markets. We learned that trust isn’t built in a day — it’s built in every call, every deployment, every year of support.",
+  },
+  {
+    title: "Where we are now",
+    body: "30+ years later, we’re still here. Thousands of clients, from SOHO to enterprise and defense. Not because we’re the biggest — because we care about your success.",
+  },
 ];
 
+const mission = {
+  purpose:
+    "We provide complete IT solutions — hardware, software, networking, and support — so your business runs without worry.",
+  values:
+    "We believe in trust over transactions, relationships over contracts, and solving your problems like they’re our own.",
+  goals:
+    "We’re here to be the partner you rely on: reliable, knowledgeable, and always on your side.",
+};
+
 const credentials = [
-  "Authorized Business Partner for HP India Ltd (Winner of Best Account Management & FTPP & E-points)",
-  "Authorized Service Provider for HP India Ltd (Laptops, Servers, Desktops, Printers)",
-  "Authorized Dealer Partner for TVS Electronics (Winner of Excellency Award)",
-  "Genuine INTEL Dealer",
+  "HP India — Authorized Business Partner & Service Provider",
+  "Intel — Genuine Dealer",
   "IBM Business Partner",
-  "Channel partner for Cisco, IBM, Samsung, D-Link, Toshiba",
+  "Cisco, Samsung, D-Link, Toshiba — Channel Partner",
+  "TVS Electronics — Authorized Dealer Partner",
   "Recognized Small Scale Industry",
 ];
 
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0 },
+};
+
 export default function AboutPage() {
+  const heroRef = useRef<HTMLElement>(null);
+  const storyRef = useRef<HTMLElement>(null);
+  const missionRef = useRef<HTMLElement>(null);
+  const credsRef = useRef<HTMLElement>(null);
+
+  const heroInView = useInView(heroRef, { once: true, amount: 0.3 });
+  const storyInView = useInView(storyRef, { once: true, amount: 0.15 });
+  const missionInView = useInView(missionRef, { once: true, amount: 0.2 });
+  const credsInView = useInView(credsRef, { once: true, amount: 0.15 });
+
   return (
-    <div className="page-corporate min-h-screen">
-      <div className="page-corporate-accent" />
-      <div className="relative z-10 mx-auto max-w-4xl w-full min-w-0 px-4 py-12 sm:py-16 lg:py-20 sm:px-6 lg:px-8">
-        <motion.header
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-14 text-center"
-        >
-          <span className="section-eyebrow">Who we are</span>
-          <h1 className="section-title mt-2">About Us</h1>
-          <p className="section-subtitle mt-4">
-            Microbase Computers — Hardware, Software & Networking Solutions
-            since 1996.
-          </p>
-          <nav
-            className="mt-8 flex flex-wrap justify-center gap-2"
-            aria-label="About sub-pages"
+    <div className="min-h-screen bg-[#0a0a0a]">
+      {/* Hero — stunning, human, emotional */}
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden bg-[#0a0a0a] px-4 py-14 sm:py-16 lg:py-20"
+      >
+        <div
+          className="absolute inset-0 opacity-50"
+          style={{
+            backgroundImage: `radial-gradient(ellipse 80% 50% at 50% 0%, rgba(107, 181, 229, 0.12) 0%, transparent 55%)`,
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)`,
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col items-center text-center"
           >
-            <Link
-              href="/about"
-              className="rounded-full bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-brand-red-dark transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/about/philosophy"
-              className="rounded-full border-2 border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-brand-red/50 hover:text-brand-red transition-colors"
-            >
-              Philosophy
-            </Link>
-            <Link
-              href="/about/awards"
-              className="rounded-full border-2 border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-brand-red/50 hover:text-brand-red transition-colors"
-            >
-              Awards
-            </Link>
-          </nav>
-        </motion.header>
-
-        <motion.section
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="space-y-10"
-        >
-          <div className="card-corporate p-6 sm:p-8 lg:p-10">
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-5 pb-3 border-b border-gray-200">
-              Company
-            </h2>
-            <p className="prose-modern mb-8">
-              Microbase Computers takes this opportunity with pleasure to come
-              forward to you — established in 1996, comprised of dedicated and
-              experienced Computer Engineers who have a vision of providing
-              Hardware, Software and Networking Solutions for various
-              Institutions, Industries and offices.
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-red">
+              Who we are
+            </span>
+            <h1 className="mt-4 text-3xl font-light tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+              We&apos;re real people.
+              <br />
+              <span className="text-brand-red">We&apos;ve got your back.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base text-gray-400 sm:text-lg leading-relaxed">
+              Since 1996 we&apos;ve been the trusted partner behind the screens
+              — not a faceless vendor. When you work with us, you work with
+              humans who care about your success.
             </p>
-            <ul className="space-y-4">
-              {bullets.map((item, i) => (
-                <li key={i} className="flex gap-3 prose-modern">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-red flex-shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <nav
+              className="mt-10 inline-flex rounded-2xl bg-white/10 p-1.5 gap-0.5"
+              aria-label="About sub-pages"
+            >
+              <Link
+                href="/about"
+                className="rounded-xl bg-brand-red px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-red/20 hover:bg-brand-red-dark transition-all"
+              >
+                About
+              </Link>
+              <Link
+                href="/about/philosophy"
+                className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-all"
+              >
+                Philosophy
+              </Link>
+              <Link
+                href="/about/awards"
+                className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-all"
+              >
+                Awards
+              </Link>
+            </nav>
+          </motion.div>
+        </div>
+      </section>
 
-          <div className="card-corporate p-6 sm:p-8 lg:p-10">
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-black mb-5 pb-3 border-b border-gray-200">
-              Credentials & Partnerships
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {credentials.map((item, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center rounded-full bg-gray-100 px-4 py-2 text-sm text-gray-700 border border-gray-200/80"
-                >
-                  <span className="mr-2 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" />
-                  {item}
-                </span>
-              ))}
+      {/* Story — hero's journey */}
+      <section
+        ref={storyRef}
+        className="relative bg-[#111] px-4 py-16 sm:py-20 lg:py-24 sm:px-6"
+      >
+        <div className="mx-auto max-w-5xl">
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red"
+          >
+            Our story
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 }}
+            className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+          >
+            Why we do what we do
+          </motion.h2>
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate={storyInView ? "show" : "hidden"}
+            className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
+          >
+            {storySteps.map((step, i) => (
+              <motion.div
+                key={i}
+                variants={item}
+                className="relative rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 transition-colors hover:border-brand-red/20 hover:bg-white/[0.06]"
+              >
+                <h3 className="text-base font-semibold text-white sm:text-lg">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+                  {step.body}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Mission — purpose, values, goals */}
+      <section
+        ref={missionRef}
+        className="relative bg-[#111] px-4 py-16 sm:py-20 lg:py-24 sm:px-6 border-t border-white/10"
+      >
+        <div className="mx-auto max-w-5xl">
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red"
+          >
+            Our mission
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 }}
+            className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+          >
+            What we stand for
+          </motion.h2>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-8"
+          >
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-red">
+                Purpose
+              </h3>
+              <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+                {mission.purpose}
+              </p>
             </div>
-          </div>
-        </motion.section>
-      </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-red">
+                Values
+              </h3>
+              <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+                {mission.values}
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-red">
+                Goals
+              </h3>
+              <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+                {mission.goals}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Credentials & partnerships */}
+      <section
+        ref={credsRef}
+        className="relative bg-[#0a0a0a] px-4 py-16 sm:py-20 lg:py-24 sm:px-6 border-t border-white/10"
+      >
+        <div className="mx-auto max-w-4xl">
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red"
+          >
+            Trusted by
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 }}
+            className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+          >
+            Credentials & partnerships
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="mt-4 text-base text-gray-400"
+          >
+            Authorized and recognized — so you know you’re in good hands.
+          </motion.p>
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate={credsInView ? "show" : "hidden"}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            {credentials.map((cred, i) => (
+              <motion.span
+                key={i}
+                variants={item}
+                className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-gray-300"
+              >
+                <span className="mr-2 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" />
+                {cred}
+              </motion.span>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative bg-[#111] border-t border-white/10 px-4 py-14 sm:py-16">
+        <div className="mx-auto max-w-xl text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-gray-400 text-sm sm:text-base"
+          >
+            Ready to work with real people?
+          </motion.p>
+          <Link
+            href="/contact"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-red/20 hover:bg-brand-red-dark hover:shadow-xl hover:shadow-brand-red/25 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            Get in touch
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BottomBar } from "@/components/BottomBar";
+import { LoadingProvider } from "@/components/LoadingContext";
+import { LoadingGate } from "@/components/LoadingGate";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
@@ -14,6 +17,12 @@ export const metadata: Metadata = {
     icon: "/logo-transparent.png",
     apple: "/logo-transparent.png",
   },
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    viewportFit: "cover",
+  },
 };
 
 export default function RootLayout({
@@ -23,12 +32,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body className="min-h-screen flex flex-col font-sans relative overflow-x-hidden">
-        <div className="relative z-10 flex flex-col min-h-screen w-full min-w-0">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+      <body className="min-h-screen flex flex-col font-sans relative overflow-x-hidden bg-black text-base touch-manipulation selection:bg-brand-red/20">
+        <LoadingProvider>
+          <LoadingGate bottomBar={<BottomBar />}>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </LoadingGate>
+        </LoadingProvider>
       </body>
     </html>
   );

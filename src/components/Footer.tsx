@@ -68,26 +68,28 @@ export function Footer() {
 
   return (
     <footer className="bg-[#1a1a1a] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-6">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <div className="grid gap-8 sm:gap-6 lg:grid-cols-12 lg:gap-6">
           {/* Left: Logo, tagline, description, social */}
-          <div className="lg:col-span-4">
-            <Link
-              href="/"
-              className="inline-flex items-center w-fit mb-2"
-              aria-label="Microbase Computers - Home"
-            >
-              <Image
-                src="/logo-transparent.png"
-                alt="Microbase Computers"
-                width={120}
-                height={120}
-                className="h-10 sm:h-11 w-auto object-contain"
-              />
-            </Link>
-            <p className="text-brand-red text-sm font-medium tracking-wide mb-0.5">
-              Hardware · Software · Networking
-            </p>
+          <div className="lg:col-span-4 order-1">
+            <div className="flex flex-col items-start">
+              <Link
+                href="/"
+                className="inline-flex items-center w-fit mb-1 -ml-1 sm:-ml-1.5"
+                aria-label="Microbase Computers - Home"
+              >
+                <Image
+                  src="/logo-transparent.png"
+                  alt="Microbase Computers"
+                  width={160}
+                  height={160}
+                  className="h-14 sm:h-16 w-auto object-contain object-left block"
+                />
+              </Link>
+              <p className="text-brand-red text-sm font-medium tracking-wide mb-0.5">
+                Hardware · Software · Networking
+              </p>
+            </div>
             <p className="text-white font-semibold text-base mb-1">
               Microbase Computers Pvt. Ltd
             </p>
@@ -129,12 +131,12 @@ export function Footer() {
             <h3 className="text-white font-semibold text-xs uppercase tracking-wider pb-1.5 border-b border-white/30 mb-2.5">
               Helpful Links
             </h3>
-            <ul className="space-y-1">
+            <ul className="space-y-0">
               {helpfulLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 text-xs hover:text-white transition-colors block"
+                    className="text-gray-400 text-xs sm:text-sm hover:text-white transition-colors block py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 flex items-center touch-manipulation"
                   >
                     {link.label}
                   </Link>

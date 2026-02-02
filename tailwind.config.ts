@@ -10,8 +10,8 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          red: "#c41e3a",
-          "red-dark": "#9e1830",
+          red: "#6BB5E5",
+          "red-dark": "#4A8FC4",
           black: "#0a0a0a",
         },
       },
