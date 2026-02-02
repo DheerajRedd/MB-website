@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-red: #c41e3a;
+  --brand-red-dark: #9e1830;
+  --brand-black: #0a0a0a;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply antialiased text-gray-900 bg-white text-base overflow-x-hidden;
+}
+
+/* Modern prose – readable paragraphs site-wide */
+.prose-modern {
+  @apply text-gray-700 leading-relaxed;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.75;
+}
+.prose-modern p {
+  @apply mb-5;
+}
+.prose-modern p:last-child {
+  @apply mb-0;
+}
+
+/* Section titles – consistent hierarchy */
+.section-eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.2em] text-brand-red;
+}
+.section-title {
+  @apply text-3xl font-bold tracking-tight text-brand-black sm:text-4xl lg:text-[2.5rem];
+  line-height: 1.2;
+}
+.section-subtitle {
+  @apply text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed;
+}
+.section-subtitle-narrow {
+  @apply text-base sm:text-lg text-gray-600 max-w-xl mx-auto leading-relaxed;
+}
+
+/* Corporate page background – refined gradient + soft pattern (B2B 2024–25 style) */
+.page-corporate {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    #fafbfc 0%,
+    #f5f7fa 20%,
+    #f0f4f8 45%,
+    #ffffff 100%
+  );
+  min-height: 100%;
+}
+.page-corporate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+      ellipse 120% 80% at 10% 0%,
+      rgba(196, 30, 58, 0.035) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 90% 100%,
+      rgba(15, 23, 42, 0.02) 0%,
+      transparent 50%
+    ),
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  pointer-events: none;
+}
+
+/* Top accent bar – subtle gradient for depth */
+.page-corporate-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--brand-red-dark) 0%,
+    var(--brand-red) 50%,
+    var(--brand-red-dark) 100%
+  );
+}
+
+/* Corporate card – layered soft shadows + hover lift (modern B2B card) */
+.card-corporate {
+  @apply rounded-2xl border border-gray-200/80 bg-white transition-all duration-300;
+  border-left-width: 4px;
+  border-left-color: var(--brand-red);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04),
+    0 12px 28px rgba(0, 0, 0, 0.05);
+}
+.card-corporate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04), 0 12px 24px rgba(0, 0, 0, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.07);
+}
